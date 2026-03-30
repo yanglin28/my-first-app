@@ -1,21 +1,31 @@
 // src/Header.tsx
+// 1. PLACE THE INTERFACE HERE (At the top)
 
-function Header() {
+interface HeaderProps {
+  title: string;
+  version: number;
+}
+
+// You MUST add the ({ title, version }: HeaderProps) part here!
+function Header({ title, version }: HeaderProps) {
   const siteName: string = "My React Journey 2026";
 
   return (
     <header style={{ backgroundColor: '#282c34', padding: '10px', color: 'white' }}>
-      <h1>{siteName}</h1>
+      <h1>{title}</h1> 
+      <p>Version: {version}</p>
+      
       <nav>
-        <ul style={{ display: 'flex', listGap: '15px', listStyle: 'none' }}>
-          <li>Home </li>
-          <li>Blog </li>
-          <li>About </li>
+        {/* Make sure this is 'gap', not 'listGap' */}
+        <ul style={{ display: 'flex', gap: '15px', listStyle: 'none' }}>
+          <li>Home</li>
+          <li>Blog</li>
+          <li>About</li>
         </ul>
       </nav>
+      <small>{siteName}</small>
     </header>
   );
 }
 
-// This allows other files to "see" and use this component
 export default Header;
